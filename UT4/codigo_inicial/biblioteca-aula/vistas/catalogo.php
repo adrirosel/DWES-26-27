@@ -30,7 +30,21 @@
 <?php else: ?>
     <ul class="libros">
         <?php foreach ($libros as $libro): ?>
-            <li><?= e($libro->titulo) ?></li>
+           <?php if(in_array($libro->id, $favoritos, true)): ?>
+                <p>Favorito</p>
+               <li><?= e($libro->titulo) ?></li>
+               <form action="añadirFavoritos.php" method="post">
+                   <input type="hidden" name='id' value='<?= $libro->id ?>'>
+                   <button>Eliminar de favoritos</button>
+               </form>
+            <?php else:?>
+               <li><?= e($libro->titulo) ?></li>
+                <p>No favorito</p>
+                <form action="añadirFavoritos.php" method="post">
+                    <input type="hidden" name='id' value='<?= $libro->id ?>'>
+                    <button>Añadir a favoritos</button>
+                </form>
+            <?php endif;?>
         <?php endforeach; ?>
     </ul>
 <?php endif; ?>
