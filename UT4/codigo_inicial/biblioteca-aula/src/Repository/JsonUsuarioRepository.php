@@ -35,9 +35,9 @@ final class JsonUsuarioRepository implements UsuarioRepository
         //Sacado de las diapositivas
         foreach ($filas as $fila) {
             if (
-                !is_array($fila) || !$this->filaValida($fila)
-                || in_array($fila['id'], $ids, true)
-                || in_array($fila['email'], $emails, true)
+                 !is_array($fila) || !$this->filaValida($fila)
+                 || in_array($fila['id'], $ids, true)
+                 || in_array($fila['email'], $emails, true)
             ) {
                 throw new \RuntimeException('Usuario JSON no válido o repetido');
             }
@@ -77,7 +77,6 @@ final class JsonUsuarioRepository implements UsuarioRepository
         ) ?? null;
     }
 
-    #[Override]
     public function siguienteId(): int
     {
         $ids = array_column($this->leerFilas(), 'id');

@@ -1,0 +1,9 @@
+[
+    {
+        "id": 1,
+        "nombre": "Adrian",
+        "email": "juan@murciaeduca.es",
+        "passwordHash": "$2y$12$p9QsAa0gqvZvNj3gVF48luNjMxCQftIJk\/18Tl9AOtundAvH8OyUa",
+        "rol": "ROLE_USER"
+    }
+]
