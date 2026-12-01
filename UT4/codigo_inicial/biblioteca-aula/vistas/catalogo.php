@@ -1,6 +1,9 @@
 <?php use function App\Soporte\e; ?>
 <h2>Catálogo</h2>
-<p><a href="libro.php">Añadir libro</a></p>
+<?php $esAdmin = $usuarioActual?->rol === 'ROLE_ADMIN'; ?>
+<?php if ($esAdmin): ?>
+    <p><a href="libro.php">Añadir libro</a></p>
+<?php endif; ?>
 
 <form action="preferencias.php" method="post">
     <label for="tema">Tema</label>
@@ -46,6 +49,12 @@
                     <button>Añadir a favoritos</button>
                 </form>
             <?php endif;?>
+            <?php if ($esAdmin): ?>
+                <form action="eliminarLibro.php" method="post">
+                    <input type="hidden" name="id" value="<?= $libro->id ?>">
+                    <button>Eliminar libro</button>
+                </form>
+            <?php endif; ?>
         <?php endforeach; ?>
     </ul>
 <?php endif; ?>

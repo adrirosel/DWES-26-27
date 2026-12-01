@@ -26,6 +26,17 @@ abstract class Controlador
         $usuario = $this->app['usuarioActual'];
         if($usuario === null){
             header('Location: login.php', true, 302);
+            exit;
+        }
+        return $usuario;
+    }
+
+    protected function exigirAdmin(): Usuario
+    {
+        $usuario = $this->exigirUsuario();
+        if ($usuario->rol !== 'ROLE_ADMIN') {
+            http_response_code(403);
+            exit('Acceso denegado');
         }
         return $usuario;
     }

@@ -57,6 +57,19 @@ final class Catalogo
         return null;
     }
 
+    public function eliminar(int $id): bool
+    {
+        $libros = $this->todos();
+        foreach ($libros as $i => $libro) {
+            if ($libro->id === $id) {
+                unset($libros[$i]);
+                $this->guardar($libros);
+                return true;
+            }
+        }
+        return false;
+    }
+
     private function guardar(array $libros): void
     {
         $filas = [];
