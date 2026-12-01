@@ -17,6 +17,23 @@ function iniciarSesion(): void
     ]);
 }
 
+function cerrarSesion(): void
+{
+    $cookie = session_get_cookie_params();
+    $_SESSION = [];
+    if(!session_destroy()){
+        throw new \RuntimeException('No se pudo destruir la sesión');
+    }
+    setcookie(session_name(), '', [
+        'expires' => time() - 3600,
+        'path' => $cookie['path'],
+        'domain' => $cookie['domain'],
+        'secure' => $cookie['secure'],
+        'httponly' => $cookie['httponly'],
+        'samesite' => $cookie['samesite'] ?? 'Lax'
+    ]);
+}
+
 function flash(): ?string
 {
     $aviso = $_SESSION['flash'] ?? null;

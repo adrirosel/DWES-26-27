@@ -9,8 +9,18 @@
 <body class="<?= $tema ?> <?= $espaciado ?>">
 <header>
     <h1>Biblioteca de aula</h1>
-    <nav><a href="index.php">Catálogo</a></nav>
-    <nav><a href="registro.php">Crear cuenta</a></nav>
+    <nav>
+        <a href="index.php">Catálogo</a>
+        <?php if($usuarioActual === null):?>
+            <a href="registro.php">Crear cuenta</a>
+            <a href="login.php">Iniciar sesion</a>
+        <?php else:?>
+            <a href="cuenta.php">Mi cuenta</a>
+            <form action="logout.php" method="post">
+                <button>Cerrar sesion</button>
+            </form>
+        <?php endif;?>
+    </nav>
 </header>
 <?php if($aviso !== null):?>
     <p class="aviso"><?= \App\Soporte\e($aviso) ?></p>

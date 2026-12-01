@@ -71,10 +71,12 @@ final class JsonUsuarioRepository implements UsuarioRepository
     #[Override]
     public function buscarPorId(int $id): ?Usuario
     {
-        return array_find(
-            $this->leerFilas(),
-            fn(array $fila): bool=> $fila['id'] === $id
-        ) ?? null;
+        foreach($this->leerFilas() as $fila) {
+            if($fila['id'] === $id){
+                return $this->hidratar($fila);
+            }
+        }
+        return null;
     }
 
     public function siguienteId(): int

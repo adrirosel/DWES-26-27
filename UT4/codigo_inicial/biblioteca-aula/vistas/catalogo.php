@@ -1,5 +1,6 @@
 <?php use function App\Soporte\e; ?>
 <h2>Catálogo</h2>
+<p><a href="libro.php">Añadir libro</a></p>
 
 <form action="preferencias.php" method="post">
     <label for="tema">Tema</label>
