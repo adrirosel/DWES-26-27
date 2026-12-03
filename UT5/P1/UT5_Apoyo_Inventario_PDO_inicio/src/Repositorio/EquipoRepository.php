@@ -26,12 +26,10 @@ final class EquipoRepository
     public function listarPorCategoria(string $categoria): array
     {
         // TODO 04. Consultar el listado para una categoría y devolver las filas.
-
         $sql = "SELECT id, nombre FROM equipos WHERE categoria_codigo = :categoria ORDER BY id";
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute(['categoria' => $categoria]);
         return $stmt->fetchAll();
-        
     }
 
     public function buscarPorId(int $id): ?Equipo

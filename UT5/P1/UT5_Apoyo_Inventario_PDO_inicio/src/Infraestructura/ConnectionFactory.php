@@ -18,8 +18,8 @@ final class ConnectionFactory
     {
         // TODO 03. Construir el DSN pgsql, configurar el PDO y devolverlo.
         $dsn = sprintf(
-            'pgsql:host=%s;port=%s;dname=%s',
-            $this->config['host'], $this->config['puerto'], $this->config['usuario']
+            'pgsql:host=%s;port=%s;dbname=%s',
+            $this->config['host'], $this->config['puerto'], $this->config['base']
         );
 
         return new PDO($dsn, $this->config['usuario'], $this->config['contrasena'], [
