@@ -6,12 +6,17 @@
     <title>Document</title>
 </head>
 <body>
+    <!-- Formulario para probar valores que no ofrece el select -->
     <form action="validacion.php" method="POST">
-        <select name="genero" id="genero">
-            <option value="ciencia">Ciencia</option>
-            <option value="fantasia">Fantasía</option>
-            <option value="terror">Terror</option>
-        </select>
+        <input type="hidden" name="genero" value="aventura">
+        <button type="submit">Enviar genero=aventura</button>
     </form>
+    <form action="validacion.php" method="POST">
+        <input type="hidden" name="genero[]" value="ciencia">
+        <input type="hidden" name="destacado[]" value="1">
+        <input type="hidden" name="observaciones[]" value="x">
+        <button type="submit">Enviar arrays</button>
+    </form>
+    <a href="validacion.php">Formulario normal</a>
 </body>
 </html>

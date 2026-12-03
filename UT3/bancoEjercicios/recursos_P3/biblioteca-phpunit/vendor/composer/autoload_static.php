@@ -9,6 +9,7 @@ class ComposerStaticInita49449333f66cb516f43dc45e009df7f
     public static $files = array (
         '6124b4c8570aa390c21fafd04a26c69f' => __DIR__ . '/..' . '/myclabs/deep-copy/src/DeepCopy/deep_copy.php',
         'ec07570ca5a812141189b1fa81503674' => __DIR__ . '/..' . '/phpunit/phpunit/src/Framework/Assert/Functions.php',
+        '1711e40b1dce54d4f388442994c4abee' => __DIR__ . '/../..' . '/src/Soporte/portada.php',
     );
 
     public static $prefixLengthsPsr4 = array (
