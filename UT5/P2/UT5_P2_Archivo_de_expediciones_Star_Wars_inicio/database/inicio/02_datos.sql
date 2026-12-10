@@ -35,3 +35,11 @@ INSERT INTO participaciones (expedicion_id, personaje_id, cometido) VALUES
     (2, 4, 'Registro de datos'),
     (3, 3, 'Navegación'),
     (3, 4, 'Señalización');
+
+-- Sincronizar las secuencias de identidad con los ids insertados manualmente
+SELECT setval(pg_get_serial_sequence('planetas', 'id'), (SELECT MAX(id) FROM planetas));
+SELECT setval(pg_get_serial_sequence('bases', 'id'), (SELECT MAX(id) FROM bases));
+SELECT setval(pg_get_serial_sequence('facciones', 'id'), (SELECT MAX(id) FROM facciones));
+SELECT setval(pg_get_serial_sequence('naves', 'id'), (SELECT MAX(id) FROM naves));
+SELECT setval(pg_get_serial_sequence('personajes', 'id'), (SELECT MAX(id) FROM personajes));
+SELECT setval(pg_get_serial_sequence('expediciones', 'id'), (SELECT MAX(id) FROM expediciones));

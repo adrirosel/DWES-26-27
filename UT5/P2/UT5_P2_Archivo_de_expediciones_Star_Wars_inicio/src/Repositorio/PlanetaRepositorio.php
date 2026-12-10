@@ -12,18 +12,21 @@ final class PlanetaRepositorio{
 
     public function listar(): array{
         $consulta = $this->pdo->query('SELECT id, nombre FROM planetas');
-        return $consulta->fetchAll(PDO::FETCH_KEY_PAIR);
+        return $consulta->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function buscar(int $id): ?Planeta{
+    public function buscar(int $id): ?array {
         $sql = 'SELECT id, nombre FROM planetas WHERE id = :id';
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute(['id' => $id]);
-        $fila = $stmt->fetch();
+        $planeta = $stmt->fetch();
 
-        return $fila === false ? null : new Planeta(
-            (int) $fila['id'],
-            $fila['nombre']
-        );
+        return $planeta === false ? null : $planeta;
+    }
+
+    public function crear(array $datos): int{
+        $consulta = $this->pdo->prepare('INSERT INTO planetas (nombre) VALUES (:nombre) RETURNING ID');
+        $consulta->execute([':nombre'=> $datos['nombre']]);
+        return (int) $consulta->fetchColumn();
     }
 }
