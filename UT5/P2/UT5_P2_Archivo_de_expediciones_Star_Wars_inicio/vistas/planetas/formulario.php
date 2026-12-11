@@ -14,8 +14,16 @@ require dirname(__DIR__) . '/cabecera.php';
 <?php endif;?>
 
 <form class="campos panel" action="planetas.php" method="post">
-    <input type="hidden" name="accion" value="crear">
+    <?php if (isset($planeta['id'])): ?>
+        <input type="hidden" name="accion" value="editar">
+        <input type="hidden" name="id" value="<?= h($planeta['id']) ?>">
+    <?php else: ?>
+        <input type="hidden" name="accion" value="crear">
+    <?php endif; ?>
+
     <label for="nombre">Nombre del planeta</label>
     <input id="nombre" type="text" name="nombre">
-    <button type="submit">Crear</button>
+    <button type="submit">Guardar</button>
 </form>
+
+<?php require dirname(__DIR__) . '/pie.php'; ?>

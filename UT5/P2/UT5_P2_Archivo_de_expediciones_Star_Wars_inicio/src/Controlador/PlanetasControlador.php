@@ -9,6 +9,7 @@ use Archivo\Repositorio\PlanetaRepositorio;
 use Archivo\Soporte\Entrada;
 use Archivo\Soporte\Vista;
 use Archivo\Seguridad\{Acceso, Sesion};
+use PDOException;
 
 final class PlanetasControlador
 {
@@ -27,6 +28,10 @@ final class PlanetasControlador
             $accion = $post['accion'] ?? null; 
             if($accion === 'crear'){
                 $this->crear($post);
+            }elseif($accion === 'borrar'){
+                $this->borrar($post);
+            }elseif($accion === 'editar'){
+                $this->actualizar($post);
             } else {
                 Vista::error(400, 'La acción no es válida');
             }
@@ -36,6 +41,13 @@ final class PlanetasControlador
         if ($metodo !== 'GET') {
             Vista::error(405, 'Método no soportado');
             return;
+        }
+
+        if(($consulta['accion'] ?? null) === 'editar'){
+            if(Acceso::gestionar()){
+                $this->mostrarEdicion((int)$consulta['id'] ?? null);
+            }
+            return; 
         }
 
         if(($consulta['accion'] ?? null) === 'nueva'){
@@ -97,5 +109,78 @@ final class PlanetasControlador
         $id = $planetaRepositorio->crear(['nombre' => $nombre]);
         Sesion::avisar('Planeta creado');
         Vista::redirigir('/planetas.php?id=' . $id);
+    }
+
+    private function borrar(array $post): void{
+        if(($post['accion'] ?? null) !== 'borrar'){
+            Vista::error(400, 'La acción no es válida');
+            return;
+        }
+
+        $id = Entrada::id($post['id'] ?? null);
+        if($id === null){
+            Vista::error(400, 'El identificador debe de existir');
+            return; 
+        }
+
+        $pdo = $this->factoria->crear();
+        $planetaRepositorio = new PlanetaRepositorio($pdo);
+
+        try {
+            $planetaRepositorio->borrar($id);
+        } catch (PDOException $e) {
+            Vista::error(400, 'El planeta no existe');
+            return; 
+        }
+
+        Sesion::avisar('Planeta borrado');
+        Vista::redirigir('/planetas.php');
+    }
+
+    private function mostrarEdicion(int $id): void{
+        $id = Entrada::id($id);
+        if($id === null){
+            Vista::error(400, 'El identificador no es correcto');
+            return; 
+        }
+
+        $pdo = $this->factoria->crear();
+        $planetaRepositorio = new PlanetaRepositorio($pdo);
+        $planeta = $planetaRepositorio->buscar($id);
+
+        if($planeta === null){
+            Vista::error(404, 'No hay ningun planeta con ese id');
+            return; 
+        }
+
+        Vista::mostrar('planetas/formulario', [
+            'titulo' => 'Edición de un planeta',
+            'planeta' => $planeta,
+            'error' => null
+        ]);
+    }
+
+    private function actualizar(array $post): void{
+        $id = Entrada::id($post['id'] ?? null);
+        if($id === null){
+            Vista::error(400, 'El identificador debe de existir');
+            return; 
+        }
+        $nombre = Entrada::texto($post['nombre'] ?? null);
+        if(is_null($nombre)){
+            $this->mostrarEdicion($id);
+            return;
+        }
+
+        $pdo = $this->factoria->crear();
+        $planetaRepositorio = new PlanetaRepositorio($pdo);
+
+        if(!$planetaRepositorio->actualizar($id, $nombre)){
+            Vista::error(400, 'Planeta no encontrado');
+            return; 
+        }
+
+        Sesion::avisar('Planeta actualizado');
+        Vista::redirigir('planetas.php?id=' . $id);
     }
 }
