@@ -9,7 +9,10 @@ $aviso = Sesion::consumirAviso();
 $titulo = $datos['titulo'] ?? 'Archivo de Expediciones';
 $seccion = $seccion ?? '';
 $enlacesArchivo = [
-    'planetas' => 'Planetas'
+    'planetas' => 'Planetas',
+    'facciones' => 'Facciones',
+    'personajes' => 'Personajes',
+    'naves' => 'Naves',
     // Añade las secciones cuando hayas creado sus entradas en public.
 ];
 ?>
