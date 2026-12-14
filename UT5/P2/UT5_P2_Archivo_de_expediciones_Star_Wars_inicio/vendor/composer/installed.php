@@ -3,7 +3,7 @@
         'name' => 'aula/archivo-expediciones',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '1052bb31bec675d620a2d471934766ac67df7c7c',
+        'reference' => 'b6935e3c792903e71da37bbb0814a2896c9bdeef',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'aula/archivo-expediciones' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '1052bb31bec675d620a2d471934766ac67df7c7c',
+            'reference' => 'b6935e3c792903e71da37bbb0814a2896c9bdeef',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

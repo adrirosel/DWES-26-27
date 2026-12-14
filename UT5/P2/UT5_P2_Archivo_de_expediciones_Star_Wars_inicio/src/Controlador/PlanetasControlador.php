@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Archivo\Controlador;
 
 use Archivo\Infraestructura\ConnectionFactory;
+use Archivo\Repositorio\BaseRepositorio;
 use Archivo\Repositorio\PlanetaRepositorio;
 use Archivo\Soporte\Entrada;
 use Archivo\Soporte\Vista;
@@ -83,9 +84,12 @@ final class PlanetasControlador
             return; 
         }
 
+        $baseRepositorio = new BaseRepositorio($pdo);
+
         Vista::mostrar('planetas/ficha', [
-            'titulo' => $planeta['nombre'], 
-            'planeta' => $planeta
+            'titulo' => $planeta['nombre'],
+            'planeta' => $planeta,
+            'bases' => $baseRepositorio->listarPorPlaneta($id)
         ]);
     }
 
