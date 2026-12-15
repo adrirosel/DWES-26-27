@@ -7,38 +7,10 @@ namespace Archivo\Repositorio;
 use Archivo\Modelo\Personaje;
 use PDO;
 
-final class PersonajeRepositorio{
+final class PersonajeRepositorio extends CatalogoRepositorio {
     public function __construct(private readonly PDO $pdo){}
 
-    public function listar(): array{
-        $consulta = $this->pdo->query('SELECT id, nombre FROM personajes');
-        return $consulta->fetchAll(PDO::FETCH_ASSOC);
-    }
-
-    public function buscar(int $id): ?array {
-        $sql = 'SELECT id, nombre FROM personajes WHERE id = :id';
-        $stmt = $this->pdo->prepare($sql);
-        $stmt->execute(['id' => $id]);
-        $personaje = $stmt->fetch();
-
-        return $personaje === false ? null : $personaje;
-    }
-
-    public function crear(array $datos): int{
-        $consulta = $this->pdo->prepare('INSERT INTO personajes (nombre) VALUES (:nombre) RETURNING ID');
-        $consulta->execute([':nombre'=> $datos['nombre']]);
-        return (int) $consulta->fetchColumn();
-    }
-
-    public function borrar(int $id): int {
-        $consulta = $this->pdo->prepare('DELETE FROM personajes WHERE id = :id');
-        $consulta->execute(['id' => $id]);
-        return $consulta->rowCount();
-    }
-
-    public function actualizar(int $id, string $nombre): int{
-        $consulta = $this->pdo->prepare('UPDATE personajes SET nombre = :nombre WHERE id = :id');
-        $consulta->execute(['id' => $id, 'nombre' => $nombre]);
-        return $consulta->rowCount();
+    protected function tabla(): string {
+        return 'personajes';
     }
 }
