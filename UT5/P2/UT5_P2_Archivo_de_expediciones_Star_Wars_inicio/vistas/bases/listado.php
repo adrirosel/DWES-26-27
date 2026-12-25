@@ -21,7 +21,7 @@ require dirname(__DIR__) . '/cabecera.php';
             <?php foreach($datos['bases'] as $base): ?>
                 <li>
                     <a href="/bases.php?id=<?= h($base['id']); ?>">
-                        <?= h($base['nombre_base'] . ' (' . $base['nombre_planeta'] . ')'); ?>
+                        <?= h($base['nombre'] . ' (' . $base['planeta'] . ')'); ?>
                     </a>
                 </li>
             

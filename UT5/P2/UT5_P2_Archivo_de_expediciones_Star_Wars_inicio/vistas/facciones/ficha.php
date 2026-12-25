@@ -21,3 +21,7 @@ require dirname(__DIR__) . '/cabecera.php';
         con ID <?= h($datos['faccion']['id']); ?>
     </p>
 </section>
+
+<?php
+
+require dirname(__DIR__) .'/pie.php';

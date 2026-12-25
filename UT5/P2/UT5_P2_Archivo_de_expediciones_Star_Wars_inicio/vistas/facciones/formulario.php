@@ -22,8 +22,8 @@ require dirname(__DIR__) . '/cabecera.php';
     <?php endif; ?>
 
     <label for="nombre">Nombre de la facción</label>
-    <input id="nombre" type="text" name="nombre">
+    <input id="nombre" type="text" name="nombre" maxlength="80" value="<?= h($faccion['nombre'] ?? '') ?>">
     <button type="submit">Guardar</button>
 </form>
-
+s
 <?php require dirname(__DIR__) . '/pie.php'; ?>

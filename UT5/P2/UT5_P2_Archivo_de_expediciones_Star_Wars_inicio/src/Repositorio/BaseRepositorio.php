@@ -4,25 +4,24 @@ declare(strict_types=1);
 
 namespace Archivo\Repositorio;
 
-use Archivo\Modelo\Base;
-use PDO;
+final class BaseRepositorio extends CatalogoRepositorio{
 
-final class BaseRepositorio{
-    public function __construct(private readonly PDO $pdo){}
-
+    protected function tabla(): string{
+        return 'bases';
+    }
     public function listar(): array{
-        $consulta = $this->pdo->query('SELECT b.id, b.nombre as nombre_base, b.planeta_id, p.nombre as nombre_planeta FROM bases b INNER JOIN planetas p ON b.planeta_id = p.id');
-        return $consulta->fetchAll(PDO::FETCH_ASSOC);
+        $consulta = $this->pdo->query('SELECT b.id, b.nombre as nombre, b.planeta_id, p.nombre as planeta FROM bases b INNER JOIN planetas p ON b.planeta_id = p.id' . ' ORDER BY nombre');
+        return $consulta->fetchAll();
     }
 
     public function listarPorPlaneta(int $planetaId): array{
         $consulta = $this->pdo->prepare('SELECT id, nombre FROM bases WHERE planeta_id = :planeta_id ORDER BY nombre');
         $consulta->execute(['planeta_id' => $planetaId]);
-        return $consulta->fetchAll(PDO::FETCH_ASSOC);
+        return $consulta->fetchAll();
     }
 
     public function buscar(int $id): ?array {
-        $sql = 'SELECT b.id, b.nombre, b.planeta_id, p.nombre AS planeta_nombre
+        $sql = 'SELECT b.id, b.nombre as nombre, b.planeta_id, p.nombre AS planeta
                 FROM bases b
                 INNER JOIN planetas p ON b.planeta_id = p.id
                 WHERE b.id = :id';
@@ -42,15 +41,10 @@ final class BaseRepositorio{
         return (int) $consulta->fetchColumn();
     }
 
-    public function borrar(int $id): int {
-        $consulta = $this->pdo->prepare('DELETE FROM bases WHERE id = :id');
-        $consulta->execute(['id' => $id]);
-        return $consulta->rowCount();
-    }
 
-    public function actualizar(int $id, string $nombre, int $planetaId): int{
+    public function actualizar(int $id, array $datos): bool{
         $consulta = $this->pdo->prepare('UPDATE bases SET nombre = :nombre, planeta_id = :planeta_id WHERE id = :id');
-        $consulta->execute(['id' => $id, 'nombre' => $nombre, 'planeta_id' => $planetaId]);
-        return $consulta->rowCount();
+        $consulta->execute(['id' => $id, 'nombre' => $datos['nombre'], 'planeta_id' => $datos['planeta_id']]);
+        return $consulta->rowCount() > 0;
     }
 }

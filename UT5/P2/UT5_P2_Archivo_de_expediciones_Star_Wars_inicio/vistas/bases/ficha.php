@@ -19,7 +19,7 @@ require dirname(__DIR__) . '/cabecera.php';
     <p>
         Base <?= h($datos['base']['nombre']); ?>
         con ID <?= h($datos['base']['id']); ?>
-        del planeta <?= h($datos['base']['planeta_nombre']); ?>
+        del planeta <?= h($datos['base']['planeta']); ?>
     </p>
 </section>
 

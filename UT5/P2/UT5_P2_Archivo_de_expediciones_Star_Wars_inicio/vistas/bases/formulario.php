@@ -23,7 +23,7 @@ require dirname(__DIR__) . '/cabecera.php';
     <?php endif; ?>
 
     <label for="nombre">Nombre de la base</label>
-    <input id="nombre" type="text" name="nombre" value="<?= h($base['nombre'] ?? '') ?>">
+    <input id="nombre" type="text" name="nombre" maxlength="80" value="<?= h($base['nombre'] ?? '') ?>">
 
     <label for="planeta_id">Planeta</label>
     <select id="planeta_id" name="planeta_id" required>
