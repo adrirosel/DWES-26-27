@@ -74,6 +74,13 @@ final class BasesControlador extends CatalogoControlador
             return;
         }
 
+        $baseRepositorio = $this->crearRepositorio($this->factoria->crear());
+        $base = $baseRepositorio->buscar($id);
+        if(is_null($base)){
+            Vista::error(404,'No se ha encontrado base con dicho identificador');
+            return;
+        }
+
         $enviado = [
             'id' => $id,
             'nombre' => $post['nombre'] ?? '',
@@ -103,8 +110,6 @@ final class BasesControlador extends CatalogoControlador
             ], 422);
             return;
         }
-
-        $baseRepositorio = new BaseRepositorio($this->factoria->crear());
 
         if(!$baseRepositorio->actualizar($id, ['nombre' => $nombre, 'planeta_id' => $planetaId])){
             Vista::error(404, 'Base no encontrada');

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Archivo\Infraestructura\ConnectionFactory;
+use Archivo\Infraestructura\FactoriaPDO;
 
-$factoria = new ConnectionFactory([
+$factoria = new FactoriaPDO([
     'host' => $_ENV['DB_HOST'],
     'puerto' => $_ENV['DB_PORT'],
     'base' =>   $_ENV['DB_NAME'],

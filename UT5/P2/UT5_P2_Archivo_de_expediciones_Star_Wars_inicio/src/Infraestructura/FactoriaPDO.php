@@ -6,7 +6,7 @@ namespace Archivo\Infraestructura;
 
 use PDO;
 
-final class ConnectionFactory
+final class FactoriaPDO
 {
     /** @param array{host: string, puerto: string, base: string, usuario: string, contrasena: string} $config */
     public function __construct(private readonly array $config)

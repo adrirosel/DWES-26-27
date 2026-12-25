@@ -1,32 +1,32 @@
-INSERT INTO planetas (id, nombre) VALUES
-    (1, 'Tatooine'),
-    (2, 'Naboo'),
-    (3, 'Hoth');
+INSERT INTO planetas (nombre) VALUES
+    ('Tatooine'),
+    ('Naboo'),
+    ('Hoth');
 
-INSERT INTO facciones (id, nombre) VALUES
-    (1, 'Alianza Rebelde'),
-    (2, 'Gremio de Exploración');
+INSERT INTO facciones (nombre) VALUES
+    ('Alianza Rebelde'),
+    ('Gremio de Exploración');
 
-INSERT INTO naves (id, nombre) VALUES
-    (1, 'Halcón Milenario'),
-    (2, 'Ala de reconocimiento'),
-    (3, 'Transbordador Aurek');
+INSERT INTO naves (nombre) VALUES
+    ('Halcón Milenario'),
+    ('Ala de reconocimiento'),
+    ('Transbordador Aurek');
 
-INSERT INTO personajes (id, nombre) VALUES
-    (1, 'Leia Organa'),
-    (2, 'Luke Skywalker'),
-    (3, 'Han Solo'),
-    (4, 'R2-D2');
+INSERT INTO personajes (nombre) VALUES
+    ('Leia Organa'),
+    ('Luke Skywalker'),
+    ('Han Solo'),
+    ('R2-D2');
 
-INSERT INTO bases (id, nombre, planeta_id) VALUES
-    (1, 'Mos Eisley', 1),
-    (2, 'Theed', 2),
-    (3, 'Refugio Boreal', 3);
+INSERT INTO bases (nombre, planeta_id) VALUES
+    ('Mos Eisley', 1),
+    ('Theed', 2),
+    ('Refugio Boreal', 3);
 
-INSERT INTO expediciones (id, nombre, fecha_salida, base_id, faccion_id, nave_id) VALUES
-    (1, 'Cartografía de los cañones', '2186-04-04', 1, 1, 1),
-    (2, 'Inventario de rutas de Theed', '2186-04-06', 2, 2, 2),
-    (3, 'Balizas del desierto', '2186-04-07', 1, 2, 2);
+INSERT INTO expediciones (nombre, fecha_salida, base_id, faccion_id, nave_id) VALUES
+    ('Cartografía de los cañones', '2186-04-04', 1, 1, 1),
+    ('Inventario de rutas de Theed', '2186-04-06', 2, 2, 2),
+    ('Balizas del desierto', '2186-04-07', 1, 2, 2);
 
 INSERT INTO participaciones (expedicion_id, personaje_id, cometido) VALUES
     (1, 1, 'Coordinación'),
@@ -36,10 +36,3 @@ INSERT INTO participaciones (expedicion_id, personaje_id, cometido) VALUES
     (3, 3, 'Navegación'),
     (3, 4, 'Señalización');
 
--- Sincronizar las secuencias de identidad con los ids insertados manualmente
-SELECT setval(pg_get_serial_sequence('planetas', 'id'), (SELECT MAX(id) FROM planetas));
-SELECT setval(pg_get_serial_sequence('bases', 'id'), (SELECT MAX(id) FROM bases));
-SELECT setval(pg_get_serial_sequence('facciones', 'id'), (SELECT MAX(id) FROM facciones));
-SELECT setval(pg_get_serial_sequence('naves', 'id'), (SELECT MAX(id) FROM naves));
-SELECT setval(pg_get_serial_sequence('personajes', 'id'), (SELECT MAX(id) FROM personajes));
-SELECT setval(pg_get_serial_sequence('expediciones', 'id'), (SELECT MAX(id) FROM expediciones));

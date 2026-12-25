@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Archivo\Controlador;
 
-use Archivo\Infraestructura\ConnectionFactory;
+use Archivo\Infraestructura\FactoriaPDO;
 use Archivo\Repositorio\CatalogoRepositorio;
 use PDO;
 use Archivo\Seguridad\Acceso;
@@ -14,7 +14,7 @@ use Archivo\Soporte\Entrada;
 
 abstract class CatalogoControlador
 {
-    public function __construct(protected readonly ConnectionFactory $factoria) {}
+    public function __construct(protected readonly FactoriaPDO $factoria) {}
 
     protected abstract function crearRepositorio(PDO $pdo): CatalogoRepositorio;
 
