@@ -17,7 +17,7 @@ require dirname(__DIR__) . '/cabecera.php';
         <a href="/personajes.php?accion=editar&id=<?= h($datos['personaje']['id']); ?>">Editar</a>
     <?php endif;?>
     <p>
-        Facción <?= h($datos['personaje']['nombre']); ?>
+        Personaje <?= h($datos['personaje']['nombre']); ?>
         con ID <?= h($datos['personaje']['id']); ?>
     </p>
 </section>

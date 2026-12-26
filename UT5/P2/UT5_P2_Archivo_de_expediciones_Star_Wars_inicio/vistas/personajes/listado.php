@@ -14,7 +14,17 @@ require dirname(__DIR__) . '/cabecera.php';
         <p><a class="boton" href="/personajes.php?accion=nueva">Alta de personajes</a></p>
     <?php endif; ?>
 
-    <?php if ($datos['personajes'] === []): ?>
+    <form class="filtros" action="/personajes.php" method="get">
+        <label>
+            Nombre
+            <input type="text" name="nombre" value="<?= h($datos['nombre']) ?>">
+        </label>
+        <button type="submit">Buscar</button>
+    </form>
+
+    <?php if ($datos['personajes'] === [] && $datos['nombre'] !== ''): ?>
+        <p>No hay personajes que coincidan con la búsqueda</p>
+    <?php elseif ($datos['personajes'] === []): ?>
         <p>No hay datos registrados</p>
     <?php else: ?>
             <ul>

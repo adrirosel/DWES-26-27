@@ -13,7 +13,7 @@ abstract class CatalogoRepositorio {
 
     public function listar(): array {
         $consulta = $this->pdo->query('SELECT * FROM ' . $this->tabla() . ' ORDER BY nombre');
-        return $consulta->fetchAll(PDO::FETCH_ASSOC);
+        return $consulta->fetchAll();
     }
 
     public function buscar(int $id): ?array {

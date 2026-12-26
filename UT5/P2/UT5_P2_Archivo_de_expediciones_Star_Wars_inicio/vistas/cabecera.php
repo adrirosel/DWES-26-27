@@ -13,7 +13,8 @@ $enlacesArchivo = [
     'facciones' => 'Facciones',
     'personajes' => 'Personajes',
     'naves' => 'Naves',
-    'bases' => 'Bases'
+    'bases' => 'Bases',
+    'expediciones' => 'Expediciones'
     // Añade las secciones cuando hayas creado sus entradas en public.
 ];
 ?>

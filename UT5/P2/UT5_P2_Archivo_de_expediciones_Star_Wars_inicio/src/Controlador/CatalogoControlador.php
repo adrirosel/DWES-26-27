@@ -83,10 +83,7 @@ abstract class CatalogoControlador
         $repositorio = $this->crearRepositorio($pdo);
 
         if (!isset($consulta['id'])) {
-            Vista::mostrar($this->nombreTablasPlural() . '/listado', [
-                'titulo' => ucfirst($this->nombreTablasPlural()),
-                $this->nombreTablasPlural() => $repositorio->listar()
-            ]);
+            $this->mostrarListado($pdo, $consulta);
             return;
         }
         $id = Entrada::id($consulta['id']);
@@ -210,5 +207,13 @@ abstract class CatalogoControlador
 
     protected function datosFormulario(): array{
         return [];
+    }
+
+    protected function mostrarListado(PDO $pdo, array $consulta): void{
+        $repositorio = $this->crearRepositorio($pdo);
+        Vista::mostrar($this->nombreTablasPlural() . '/listado', [
+                'titulo' => ucfirst($this->nombreTablasPlural()),
+                $this->nombreTablasPlural() => $repositorio->listar()
+            ]);
     }
 }
